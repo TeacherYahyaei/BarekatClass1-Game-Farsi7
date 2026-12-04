@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهر بازی ترکیب‌ها، کلمات و جمله‌های پایه اول | دبستان پسرانه برکت</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --sky-1: #fff7ed;
+    --sky-2: #e0f2fe;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --gold: #f59e0b;
+    --gold-light: #fef08a;
+    --success: #16a34a;
+    --success-dark: #15803d;
+    --danger: #e11d48;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(145deg, var(--sky-1) 0%, var(--sky-2) 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    padding-bottom: 56px;
+  }
+
+  .school-header {
+    background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 50%, #0c4a6e 100%);
+    color: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 4px solid #facc15;
+    box-shadow: 0 5px 16px rgba(12, 74, 110, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .school-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meta-pill {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .meta-pill.school-gold {
+    background: var(--gold-light);
+    color: #422006;
+    border-color: #ffffff;
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .score-badge {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.95rem;
+  }
+
+  .btn-cert {
+    background: linear-gradient(180deg, #fde047, #f59e0b);
+    color: #422006;
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.88rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #b45309;
+    transition: transform 0.12s;
+  }
+
+  .btn-cert:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b45309;
+  }
+
+  .page-wrap {
+    max-width: 1120px;
+    margin: 20px auto 0;
+    padding: 0 14px;
+  }
+
+  .hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 4px solid #facc15;
+    border-radius: 28px;
+    padding: 20px 24px;
+    text-align: center;
+    box-shadow: 0 8px 0 #d97706, 0 14px 28px rgba(15, 23, 42, 0.08);
+    margin-bottom: 20px;
+  }
+
+  .hero-card h1 {
+    font-size: clamp(1.35rem, 3vw, 1.95rem);
+    font-weight: 900;
+    color: #0c4a6e;
+  }
+
+  .hero-card p {
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .stages-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stage-tab {
+    background: var(--surface);
+    border: 3px solid #bae6fd;
+    border-radius: 20px;
+    padding: 12px 10px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #0c4a6e;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #7dd3fc;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stage-tab:hover {
+    transform: translateY(-2px);
+  }
+
+  .stage-tab.active {
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #ffffff;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+
+  .stage-tab.done::after {
+    content: "✓ کامل شد";
+    font-size: 0.72rem;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  .stage-tab.active.done::after {
+    background: var(--gold-light);
+    color: #422006;
+  }
+
+  .stage-panel {
+    display: none;
+    background: var(--surface);
+    border: 4px solid #7dd3fc;
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 8px 0 #38bdf8, 0 18px 34px rgba(2, 132, 199, 0.12);
+    animation: fadeInUp 0.25s ease-out;
+  }
+
+  .stage-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2.5px dashed #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .panel-title {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  .btn-hint {
+    background: var(--gold-light);
+    color: #713f12;
+    border: 2.5px solid #eab308;
+    border-radius: 14px;
+    padding: 7px 15px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #ca8a04;
+    transition: transform 0.12s;
+  }
+
+  .btn-hint:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #ca8a04;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    background: #f1f5f9;
+    border-right: 5px solid var(--primary);
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: #1e293b;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+  }
+
+  .feedback-box.ok {
+    background: #dcfce7;
+    border-right-color: var(--success);
+    color: #14532d;
+  }
+
+  .feedback-box.err {
+    background: #ffe4e6;
+    border-right-color: var(--danger);
+    color: #881337;
+  }
+
+  .pair-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .expr-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tile-box {
+    min-width: 68px;
+    height: 60px;
+    padding: 0 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 3px solid #0284c7;
+    color: #0c4a6e;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tile-box.warm {
+    border-color: #f97316;
+    color: #9a3412;
+  }
+
+  .tile-slot {
+    min-width: 82px;
+    height: 60px;
+    padding: 0 12px;
+    border-radius: 16px;
+    border: 3px dashed #0284c7;
+    background: #f0f9ff;
+    color: #0369a1;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+
+  .tile-slot.selected {
+    background: var(--gold-light);
+    border-color: #eab308;
+    border-style: solid;
+    transform: scale(1.06);
+  }
+
+  .tile-slot.filled {
+    background: #dcfce7;
+    border-color: var(--success);
+    border-style: solid;
+    color: #14532d;
+  }
+
+  .choice-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .choice-btn {
+    background: linear-gradient(180deg, #ffffff, #f1f5f9);
+    border: 3px solid #0284c7;
+    border-radius: 16px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #0c4a6e;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0369a1;
+    transition: transform 0.12s;
+  }
+
+  .choice-btn:hover {
+    transform: translateY(-2px);
+    background: #e0f2fe;
+  }
+
+  .triangles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .tri-box {
+    background: #fffbeb;
+    border: 3px solid #f59e0b;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .tri-syllable {
+    display: inline-block;
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 4px 16px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+
+  .tri-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .tri-select.correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .legend-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px 14px;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  .shapes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .shape-card {
+    background: #ffffff;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+
+  .shape-card:hover {
+    transform: scale(1.03);
+    border-color: #0284c7;
+  }
+
+  .shape-card.filled {
+    background: #f0fdf4;
+    border-color: #22c55e;
+  }
+
+  .shape-result {
+    margin-top: 8px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #15803d;
+    min-height: 28px;
+  }
+
+  .counts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .count-card {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .count-card input {
+    width: 68px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border: 2px solid #3b82f6;
+    border-radius: 10px;
+    padding: 4px;
+    margin-top: 6px;
+    background: #ffffff;
+  }
+
+  .magic-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 560px;
+    margin: 12px auto 0;
+  }
+
+  .magic-cell {
+    padding: 12px 8px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border: 2.5px solid #0284c7;
+  }
+
+  .magic-cell.fixed {
+    background: #e0f2fe;
+    color: #0c4a6e;
+  }
+
+  .magic-cell.blank {
+    background: #fffbeb;
+    border-style: dashed;
+    cursor: pointer;
+  }
+
+  .magic-cell.blank.selected {
+    background: var(--gold-light);
+    border-color: #eab308;
+  }
+
+  .magic-cell.blank.solved {
+    background: #dcfce7;
+    border-style: solid;
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .trees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .tree-card {
+    background: #f8fafc;
+    border: 2.5px solid #7dd3fc;
+    border-radius: 22px;
+    padding: 16px;
+  }
+
+  .tree-root {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 4px solid #ef4444;
+    background: #fff1f2;
+    color: #9f1239;
+    font-size: 1.65rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .branch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  .branch-tail {
+    font-size: 1.3rem;
+    font-weight: 900;
+  }
+
+  .branch-slot {
+    min-width: 96px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2.5px dashed #0284c7;
+    background: #f0f9ff;
+    font-size: 1.25rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0 8px;
+  }
+
+  .branch-slot.selected {
+    background: var(--gold-light);
+    border-color: #eab308;
+    border-style: solid;
+  }
+
+  .branch-slot.solved {
+    background: #dcfce7;
+    border-color: var(--success);
+    border-style: solid;
+    color: #14532d;
+  }
+
+  .fill-sentences {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .fill-card {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 1.18rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fill-blank {
+    min-width: 112px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 2.5px dashed #f97316;
+    background: #ffffff;
+    color: #c2410c;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .fill-blank.selected {
+    background: var(--gold-light);
+    border-color: #eab308;
+    border-style: solid;
+  }
+
+  .fill-blank.solved {
+    background: #dcfce7;
+    border-color: var(--success);
+    border-style: solid;
+    color: #14532d;
+  }
+
+  .meaning-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .meaning-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .meaning-item:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .circle-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3.5px solid #ef4444;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+  }
+
+  .meaning-item.valid-picked .circle-dot {
+    background: #22c55e;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  .meaning-item.wrong-picked {
+    background: #ffe4e6;
+    border-color: #fb7185;
+  }
+
+  .meaning-label {
+    font-size: 1.22rem;
+    font-weight: 800;
+  }
+
+  .hunt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hunt-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 10px 14px;
+  }
+
+  @media (max-width: 720px) {
+    .hunt-item {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tiles-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .piece-btn {
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .piece-btn:hover {
+    border-color: #0284c7;
+    background: #e0f2fe;
+  }
+
+  .piece-btn.picked {
+    background: var(--gold-light);
+    border-color: #eab308;
+    color: #854d0e;
+    transform: translateY(-2px);
+  }
+
+  .btn-clear {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-undo {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .goal-box {
+    background: #fff7ed;
+    border: 2.5px solid #fb923c;
+    border-radius: 14px;
+    padding: 8px 14px;
+    min-width: 145px;
+    text-align: center;
+    font-weight: 900;
+  }
+
+  .goal-word {
+    font-size: 1.28rem;
+    color: #c2410c;
+  }
+
+  .built-word {
+    font-size: 1.2rem;
+    color: #15803d;
+    margin-top: 4px;
+    min-height: 26px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .cert-card {
+    background: linear-gradient(180deg, #fffef7, #fef9c3);
+    border: 6px solid #f59e0b;
+    border-radius: 28px;
+    max-width: 500px;
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
+
+  .cert-card input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid #eab308;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 12px 0;
+  }
+
+  .btn-close-cert {
+    background: linear-gradient(180deg, #22c55e, #16a34a);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #15803d;
+  }
+
+  .endgame-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 55%, #fef08a 100%);
+    border: 6px solid #f59e0b;
+    border-radius: 30px;
+    max-width: 540px;
+    width: 100%;
+    padding: 24px 22px;
+    text-align: center;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.35);
+    animation: popEndgame 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popEndgame {
+    from { transform: scale(0.84); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .final-score-banner {
+    background: linear-gradient(135deg, #0c4a6e, #0284c7);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 16px;
+    margin: 14px 0;
+    border: 3px solid #fde047;
+    box-shadow: 0 6px 0 #0369a1;
+  }
+
+  .final-score-num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.2;
+  }
+
+  .stage-breakdown {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    text-align: right;
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .breakdown-row:last-child {
+    border-bottom: none;
+  }
+
+  .endgame-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-replay {
+    background: linear-gradient(180deg, #22c55e, #16a34a);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #15803d;
+  }
+
+  .btn-replay:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #15803d;
+  }
+</style>
+</head>
+<body>
+
+<header class="school-header">
+  <div class="school-meta">
+    <span class="meta-pill school-gold">🏫 دبستان پسرانه برکت</span>
+    <span class="meta-pill">📚 پایه اول ابتدایی</span>
+    <span class="meta-pill">👩‍🏫 آموزگار: خانم یحیائی</span>
+  </div>
+  <div class="hud-controls">
+    <div class="score-badge">⭐ امتیاز: <span id="scoreDisplay" style="color:#fde047;">۰</span></div>
+    <button class="btn-cert" id="endgameBtn" onclick="openEndgameModal()" style="display:none;">🏅 کارنامه پایان بازی</button>
+    <button class="btn-cert" onclick="openCertificate()">🏆 کارت قهرمان</button>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <section class="hero-card">
+    <h1>🎡 شهر بازی ترکیب‌ها، کلمات و جمله‌های پایه اول</h1>
+    <p>تمرین‌های جذاب دفتر مشق با بازی و سرگرمی — ویژه دانش‌آموزان کلاس اول آموزگار خانم یحیائی</p>
+  </section>
+
+  <nav class="stages-nav" aria-label="مراحل بازی">
+    <button class="stage-tab active" onclick="switchStage(0)">۱. ترکیب، جداسازی و مثلث‌ها</button>
+    <button class="stage-tab" onclick="switchStage(1)">۲. شکل‌ها و جدول شگفت‌انگیز</button>
+    <button class="stage-tab" onclick="switchStage(2)">۳. کلمه‌ساز و کامل کردن جمله</button>
+    <button class="stage-tab" onclick="switchStage(3)">۴. جمله‌های معنی‌دار</button>
+    <button class="stage-tab" onclick="switchStage(4)">۵. شکار کلمه در سطر حروف</button>
+  </nav>
+
+  <!-- مرحله ۱ -->
+  <section class="stage-panel active" id="panel-0">
+    <div class="panel-top">
+      <div class="panel-title">🔷 بخش اول: ترکیب کن، جدا کن و برای هر مثلث کلمه بساز!</div>
+      <button class="btn-hint" onclick="hintStage1()">💡 راهنمایی</button>
+    </div>
+
+    <div id="stage1Pairs"></div>
+    <div class="choice-bank" id="stage1Bank"></div>
+
+    <h2 style="margin-top:24px; font-size:1.15rem; font-weight:900; color:#0c4a6e;">🔺 برای هر ترکیب، یک کلمه‌ی مناسب انتخاب کن:</h2>
+    <div class="triangles-grid" id="stage1Triangles"></div>
+
+    <div class="feedback-box" id="fb-0">روی خانه‌ی خالی کلیک کن و پاسخ درست را از دکمه‌های زیر انتخاب کن.</div>
+  </section>
+
+  <!-- مرحله ۲ -->
+  <section class="stage-panel" id="panel-1">
+    <div class="panel-top">
+      <div class="panel-title">🔶 بخش دوم: شکل‌های هم‌رنگ، شمارش کلمات و جدول شگفت‌انگیز</div>
+      <button class="btn-hint" onclick="hintStage2()">💡 راهنمایی</button>
+    </div>
+
+    <div class="legend-row">
+      <div class="legend-chip"><span style="width:28px;height:28px;border:3.5px solid #ef4444;border-radius:5px;display:inline-block;"></span><span>بَرادَر</span></div>
+      <div class="legend-chip"><span style="width:28px;height:28px;border:3.5px solid #f97316;border-radius:50%;display:inline-block;"></span><span>مادَرَم</span></div>
+      <div class="legend-chip"><span style="width:28px;height:28px;border:3.5px solid #0284c7;border-radius:8px;transform:rotate(20deg);display:inline-block;"></span><span>دارَم</span></div>
+      <div class="legend-chip"><span style="width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:28px solid #eab308;display:inline-block;"></span><span>اَبرو</span></div>
+    </div>
+
+    <p style="font-weight:800; color:#334155; margin-bottom:10px;">روی هر شکل کلیک کن تا کلمه‌ی مربوط به آن در شکل نوشته شود:</p>
+    <div class="shapes-grid" id="shapesGrid"></div>
+
+    <h2 style="font-size:1.12rem; font-weight:900; color:#0c4a6e; margin-bottom:8px;">🔢 تعداد هر کلمه را بشمار و بنویس:</h2>
+    <div class="counts-grid">
+      <div class="count-card">بَرادَر<br><input type="number" min="0" max="9" id="q-baradar" onchange="verifyCounts()"></div>
+      <div class="count-card">مادَرَم<br><input type="number" min="0" max="9" id="q-madaram" onchange="verifyCounts()"></div>
+      <div class="count-card">دارَم<br><input type="number" min="0" max="9" id="q-daram" onchange="verifyCounts()"></div>
+      <div class="count-card">اَبرو<br><input type="number" min="0" max="9" id="q-abru" onchange="verifyCounts()"></div>
+    </div>
+
+    <h2 style="font-size:1.15rem; font-weight:900; color:#0c4a6e; text-align:center;">✨ جدول شگفت‌انگیز (تکمیل خانه‌های خالی):</h2>
+    <div class="magic-board" id="magicBoard"></div>
+    <div class="choice-bank" id="magicBank"></div>
+
+    <div class="feedback-box" id="fb-1">شکل‌ها را پر کن، تعدادها را بنویس و خانه‌های خالی جدول شگفت‌انگیز را کامل کن.</div>
+  </section>
+
+  <!-- مرحله ۳ -->
+  <section class="stage-panel" id="panel-2">
+    <div class="panel-top">
+      <div class="panel-title">🌳 بخش سوم: کلمه‌ساز درختی و کامل کردن جمله‌ها</div>
+      <button class="btn-hint" onclick="hintStage3()">💡 راهنمایی</button>
+    </div>
+
+    <div class="trees-grid" id="treesGrid"></div>
+    <div class="choice-bank" id="treeBank"></div>
+
+    <h2 style="margin-top:22px; font-size:1.15rem; font-weight:900; color:#0c4a6e;">✍️ جمله‌ها را با کلمات مناسب کامل کن:</h2>
+    <div class="fill-sentences" id="fillSentences"></div>
+    <div class="choice-bank" id="fillBank"></div>
+
+    <div class="feedback-box" id="fb-2">روی کادر خالی هر شاخه یا جای خالی جمله کلیک کن و کلمه‌ی مناسب را انتخاب کن.</div>
+  </section>
+
+  <!-- مرحله ۴ -->
+  <section class="stage-panel" id="panel-3">
+    <div class="panel-top">
+      <div class="panel-title">⭕ بخش چهارم: هر جمله‌ای که معنی درستی دارد، گردی آن را رنگ بزن!</div>
+      <button class="btn-hint" onclick="hintStage4()">💡 راهنمایی</button>
+    </div>
+
+    <div class="meaning-list" id="meaningList"></div>
+
+    <div class="feedback-box" id="fb-3">روی جمله‌هایی که معنی درستی دارند کلیک کن تا گردی کنارشان سبز شود.</div>
+  </section>
+
+  <!-- مرحله ۵ -->
+  <section class="stage-panel" id="panel-4">
+    <div class="panel-top">
+      <div class="panel-title">🔍 بخش پنجم: کلمه‌ی خواسته‌شده را در هر سطر پیدا کن و بساز!</div>
+      <button class="btn-hint" onclick="hintStage5()">💡 راهنمایی</button>
+    </div>
+
+    <div class="hunt-list" id="huntList"></div>
+
+    <div class="feedback-box" id="fb-4">در هر سطر روی بخش‌ها و نشانه‌های کلمه‌ی هدف کلیک کن تا کلمه ساخته شود.</div>
+  </section>
+</main>
+
+<!-- مودال کارت قهرمان کلاس اول -->
+<div class="modal-backdrop" id="certModal">
+  <div class="cert-card">
+    <div style="font-size:3.2rem;">🏆</div>
+    <h2 style="color:#b45309; font-size:1.45rem; font-weight:900; margin-top:6px;">گواهی قهرمانِ باسواد پایه اول</h2>
+    <p style="font-size:0.9rem; font-weight:700; color:#475569; margin-top:4px;">
+      دبستان پسرانه برکت • آموزگار: خانم یحیائی
+    </p>
+    <input type="text" id="studentNameInput" placeholder="نام و نام خانوادگی دانش‌آموز را بنویس...">
+    <div id="certSummaryText" style="font-size:1rem; font-weight:900; color:#0c4a6e; margin-bottom:14px;">
+      امتیاز فعلی شما: ۰ ستاره
+    </div>
+    <button class="btn-close-cert" onclick="closeCertificate()">بستن و ادامه بازی 🌟</button>
+  </div>
+</div>
+
+<!-- مودال کارنامه پایان بازی -->
+<div class="modal-backdrop" id="endgameModal">
+  <div class="endgame-card">
+    <div style="font-size:3.5rem;">🏅🎉</div>
+    <h2 style="color:#0c4a6e; font-size:1.55rem; font-weight:900; margin-top:4px;">
+      کارنامه پایان بازی قهرمان کلاس اول
+    </h2>
+    <div style="font-size:0.9rem; font-weight:800; color:#92400e; margin-top:4px;">
+      دبستان پسرانه برکت • پایه اول • آموزگار: خانم یحیائی
+    </div>
+    <div id="endgameStudentLine" style="font-size:1.05rem; font-weight:900; color:#15803d; margin-top:8px;">
+      قهرمان باسواد
+    </div>
+
+    <div class="final-score-banner">
+      <div style="font-size:0.9rem; font-weight:800; opacity:0.95;">امتیاز کل کسب‌شده</div>
+      <div class="final-score-num" id="finalScoreNumber">۰</div>
+      <div id="finalMedalLabel" style="font-size:1rem; font-weight:900; color:#fef08a; margin-top:4px;">
+        ⭐⭐⭐ مدال طلایی کلاس اول
+      </div>
+    </div>
+
+    <div class="stage-breakdown" id="stageBreakdownList"></div>
+
+    <div class="endgame-actions">
+      <button class="btn-replay" onclick="restartFullGame()">🔄 بازی دوباره از ابتدا</button>
+      <button class="btn-close-cert" style="background:linear-gradient(180deg,#38bdf8,#0284c7); box-shadow:0 4px 0 #0369a1;" onclick="closeEndgameModal()">
+        مشاهده صفحه بازی
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+let totalScore = 0;
+const awardedKeys = new Set();
+const stagePoints = [0, 0, 0, 0, 0];
+const completedStages = [false, false, false, false, false];
+let endgameShownOnce = false;
+const autoAdvanceTimers = {};
+
+function toFa(num) {
+  return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function awardPoints(points, key, stageIdx = null) {
+  if (key && awardedKeys.has(key)) return;
+  if (key) awardedKeys.add(key);
+  totalScore += points;
+  if (typeof stageIdx === "number" && stageIdx >= 0 && stageIdx < stagePoints.length) {
+    stagePoints[stageIdx] += points;
+  }
+  document.getElementById("scoreDisplay").textContent = toFa(totalScore);
+  playEffect(true);
+}
+
+function setFeedback(stageIdx, message, status = "") {
+  const box = document.getElementById(`fb-${stageIdx}`);
+  box.textContent = message;
+  box.className = "feedback-box " + status;
+}
+
+function scheduleAutoNextStage(stageIdx) {
+  if (autoAdvanceTimers[stageIdx]) {
+    clearTimeout(autoAdvanceTimers[stageIdx]);
+  }
+  if (stageIdx < 4) {
+    autoAdvanceTimers[stageIdx] = setTimeout(() => {
+      switchStage(stageIdx + 1);
+    }, 950);
+  }
+}
+
+function triggerEndgameAutoShow() {
+  document.getElementById("endgameBtn").style.display = "inline-block";
+  if (!endgameShownOnce) {
+    endgameShownOnce = true;
+    setTimeout(() => openEndgameModal(), 300);
+  }
+}
+
+function markCompleted(stageIdx) {
+  const wasAlreadyDone = completedStages[stageIdx];
+  completedStages[stageIdx] = true;
+  const tabs = document.querySelectorAll(".stage-tab");
+  if (tabs[stageIdx]) tabs[stageIdx].classList.add("done");
+
+  if (stageIdx === 4) {
+    triggerEndgameAutoShow();
+  } else if (!wasAlreadyDone) {
+    scheduleAutoNextStage(stageIdx);
+  }
+}
+
+function openEndgameModal() {
+  const studentName = document.getElementById("studentNameInput").value.trim() || "قهرمان باسواد پایه اول";
+  document.getElementById("endgameStudentLine").textContent = `آفرین به ${studentName}! بخش ۵ را با موفقیت تمام کردی.`;
+  document.getElementById("finalScoreNumber").textContent = `${toFa(totalScore)} امتیاز`;
+
+  let medalText = "🌟 قهرمان تلاشگر کلاس اول";
+  if (totalScore >= 320) medalText = "🏆⭐⭐⭐ مدال الماس درخشان کلاس اول";
+  else if (totalScore >= 200) medalText = "🥇⭐⭐ مدال طلایی آموزگار خانم یحیائی";
+  else if (totalScore > 0) medalText = "🥈⭐ مدال نقره‌ای قهرمان برکت";
+  document.getElementById("finalMedalLabel").textContent = medalText;
+
+  const stageNames = [
+    "بخش ۱: ترکیب، جداسازی و مثلث‌ها",
+    "بخش ۲: شکل‌ها، شمارش و جدول شگفت‌انگیز",
+    "بخش ۳: کلمه‌ساز درختی و کامل کردن جمله",
+    "بخش ۴: جمله‌های معنی‌دار",
+    "بخش ۵: شکار کلمه در سطر حروف"
+  ];
+
+  document.getElementById("stageBreakdownList").innerHTML = stageNames.map((name, idx) => `
+    <div class="breakdown-row">
+      <span>${name}</span>
+      <span style="color:#15803d;">${toFa(stagePoints[idx])} امتیاز</span>
+    </div>
+  `).join("");
+
+  document.getElementById("endgameModal").classList.add("open");
+  playEffect(true);
+}
+
+function closeEndgameModal() {
+  document.getElementById("endgameModal").classList.remove("open");
+}
+
+function restartFullGame() {
+  Object.keys(autoAdvanceTimers).forEach(k => clearTimeout(autoAdvanceTimers[k]));
+  totalScore = 0;
+  awardedKeys.clear();
+  endgameShownOnce = false;
+  for (let i = 0; i < 5; i++) {
+    stagePoints[i] = 0;
+    completedStages[i] = false;
+  }
+  document.getElementById("scoreDisplay").textContent = toFa(0);
+  document.getElementById("endgameBtn").style.display = "none";
+  document.querySelectorAll(".stage-tab").forEach(t => t.classList.remove("done"));
+
+  STAGE1_EXPRESSIONS.forEach(item => {
+    item.val = null;
+    item.p1 = null;
+    item.p2 = null;
+  });
+  stage1ActiveSlot = { id: "e1", field: "val" };
+
+  STAGE2_SHAPES.forEach(s => { s.val = null; });
+  STAGE2_MAGIC.forEach(c => { if (!c.fixed) c.val = null; });
+  stage2MagicCursor = STAGE2_MAGIC.findIndex(c => !c.fixed && !c.val);
+  ["q-baradar", "q-madaram", "q-daram", "q-abru"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  STAGE3_TREES.forEach(t => t.branches.forEach(b => { b.val = null; }));
+  stage3ActiveBranch = "tr1";
+  STAGE3_SENTENCES.forEach(s => { s.val = null; });
+  stage3ActiveFill = "fl1";
+
+  STAGE4_SENTENCES.forEach(m => { m.checked = false; m.rejected = false; });
+
+  STAGE5_HUNTS.forEach(h => { h.picked = []; });
+
+  renderStage1();
+  renderStage2();
+  renderStage3();
+  renderStage4();
+  renderStage5();
+  switchStage(0);
+  closeEndgameModal();
+  setFeedback(0, "بازی از نو شروع شد! موفق باشی قهرمان کلاس اول.", "");
+}
+
+function switchStage(idx) {
+  document.querySelectorAll(".stage-tab").forEach((tab, i) => tab.classList.toggle("active", i === idx));
+  document.querySelectorAll(".stage-panel").forEach((pan, i) => pan.classList.toggle("active", i === idx));
+}
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playEffect(isPositive) {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = isPositive ? "triangle" : "sawtooth";
+    osc.frequency.setValueAtTime(isPositive ? 640 : 240, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.18);
+  } catch (err) {}
+}
+
+// ------------------ مرحله ۱ ------------------
+const STAGE1_EXPRESSIONS = [
+  { id: "e1", mode: "join", a: "ر", op: "+", b: "ا", ans: "را", val: null },
+  { id: "e2", mode: "join", a: "ر", op: "+", b: "و", ans: "رو", val: null },
+  { id: "e3", mode: "join", a: "ر", op: "+", b: "ـَ", ans: "رَ", val: null },
+  { id: "e4", mode: "join", a: "تـ", op: "+", b: "ـَ", ans: "تـَ", val: null },
+  { id: "e5", mode: "split", src: "را", p1: null, p2: null, ans1: "ر", ans2: "ا" },
+  { id: "e6", mode: "split", src: "رو", p1: null, p2: null, ans1: "ر", ans2: "و" },
+  { id: "e7", mode: "split", src: "رَ", p1: null, p2: null, ans1: "ر", ans2: "ـَ" },
+  { id: "e8", mode: "split", src: "تو", p1: null, p2: null, ans1: "تـ", ans2: "و" }
+];
+let stage1ActiveSlot = { id: "e1", field: "val" };
+
+const STAGE1_TRIANGLES = [
+  { syl: "تو", ans: "توت", choices: ["توت", "سود", "باد"] },
+  { syl: "تا", ans: "تاب", choices: ["ماست", "تاب", "مَرد"] },
+  { syl: "تـَ", ans: "تَرس", choices: ["تَرس", "سوت", "بادام"] },
+  { syl: "رو", ans: "روستا", choices: ["مار", "روستا", "توت"] },
+  { syl: "را", ans: "راست", choices: ["راست", "بَست", "سَر"] },
+  { syl: "رَ", ans: "رَسم", choices: ["رَسم", "توت", "بام"] },
+  { syl: "سـَ", ans: "سَبَد", choices: ["سَبَد", "تار", "رو"] },
+  { syl: "سو", ans: "سوسمار", choices: ["بام", "سوسمار", "تاب"] },
+  { syl: "مـَ", ans: "مَرد", choices: ["مَرد", "توت", "راست"] },
+  { syl: "ما", ans: "مار", choices: ["تار", "مار", "بَست"] },
+  { syl: "مو", ans: "موم", choices: ["موم", "تاب", "را"] }
+];
+
+function renderStage1() {
+  const container = document.getElementById("stage1Pairs");
+  container.innerHTML = "";
+  for (let i = 0; i < STAGE1_EXPRESSIONS.length; i += 2) {
+    const row = document.createElement("div");
+    row.className = "pair-row";
+    [STAGE1_EXPRESSIONS[i], STAGE1_EXPRESSIONS[i + 1]].forEach(item => {
+      if (!item) return;
+      const grp = document.createElement("div");
+      grp.className = "expr-group";
+      if (item.mode === "join") {
+        const isSel = stage1ActiveSlot && stage1ActiveSlot.id === item.id;
+        grp.innerHTML = `
+          <span class="tile-box">${item.a}</span>
+          <span style="font-size:1.35rem;font-weight:900;">${item.op}</span>
+          <span class="tile-box warm">${item.b}</span>
+          <span style="font-size:1.35rem;font-weight:900;">←</span>
+          <span class="tile-slot ${isSel ? 'selected' : ''} ${item.val ? 'filled' : ''}" onclick="pickStage1Slot('${item.id}','val')">${item.val || "؟"}</span>
+        `;
+      } else {
+        const sel1 = stage1ActiveSlot && stage1ActiveSlot.id === item.id && stage1ActiveSlot.field === "p1";
+        const sel2 = stage1ActiveSlot && stage1ActiveSlot.id === item.id && stage1ActiveSlot.field === "p2";
+        grp.innerHTML = `
+          <span class="tile-box warm">${item.src}</span>
+          <span style="font-size:1.35rem;font-weight:900;">←</span>
+          <span class="tile-slot ${sel1 ? 'selected' : ''} ${item.p1 ? 'filled' : ''}" onclick="pickStage1Slot('${item.id}','p1')">${item.p1 || "؟"}</span>
+          <span class="tile-slot ${sel2 ? 'selected' : ''} ${item.p2 ? 'filled' : ''}" onclick="pickStage1Slot('${item.id}','p2')">${item.p2 || "؟"}</span>
+        `;
+      }
+      row.appendChild(grp);
+    });
+    container.appendChild(row);
+  }
+
+  const bank = document.getElementById("stage1Bank");
+  const bankItems = ["را", "رو", "رَ", "تـَ", "ر", "ا", "و", "ـَ", "تـ"];
+  bank.innerHTML = bankItems.map(ch => `<button class="choice-btn" onclick="applyStage1Choice('${ch}')">${ch}</button>`).join("");
+
+  const triGrid = document.getElementById("stage1Triangles");
+  triGrid.innerHTML = STAGE1_TRIANGLES.map((tr, idx) => `
+    <div class="tri-box">
+      <div class="tri-syllable">${tr.syl}</div>
+      <select class="tri-select" id="triSelect-${idx}" onchange="evaluateTriangle(${idx})">
+        <option value="">کلمه را انتخاب کن...</option>
+        ${tr.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+      </select>
+    </div>
+  `).join("");
+}
+
+function pickStage1Slot(id, field) {
+  stage1ActiveSlot = { id, field };
+  renderStage1();
+}
+
+function applyStage1Choice(ch) {
+  if (!stage1ActiveSlot) return;
+  const item = STAGE1_EXPRESSIONS.find(x => x.id === stage1ActiveSlot.id);
+  if (!item) return;
+
+  if (item.mode === "join") {
+    if (ch === item.ans) {
+      item.val = ch;
+      awardPoints(10, "s1_" + item.id, 0);
+      setFeedback(0, `آفرین! ترکیب «${item.a} + ${item.b}» می‌شود «${ch}».`, "ok");
+      moveStage1Cursor();
+    } else {
+      playEffect(false);
+      setFeedback(0, `دوباره فکر کن! «${item.a}» و «${item.b}» کنار هم «${item.ans}» می‌شوند.`, "err");
+    }
+  } else {
+    const targetAns = stage1ActiveSlot.field === "p1" ? item.ans1 : item.ans2;
+    if (ch === targetAns) {
+      item[stage1ActiveSlot.field] = ch;
+      awardPoints(10, "s1_" + item.id + "_" + stage1ActiveSlot.field, 0);
+      setFeedback(0, `عالی بود! صدای «${ch}» درست جدا شد.`, "ok");
+      moveStage1Cursor();
+    } else {
+      playEffect(false);
+      setFeedback(0, `این بخش به «${item.src}» نمی‌خورد؛ گزینه‌ی دیگری انتخاب کن.`, "err");
+    }
+  }
+  renderStage1();
+  checkStage1Done();
+}
+
+function moveStage1Cursor() {
+  for (const x of STAGE1_EXPRESSIONS) {
+    if (x.mode === "join" && !x.val) { stage1ActiveSlot = { id: x.id, field: "val" }; return; }
+    if (x.mode === "split") {
+      if (!x.p1) { stage1ActiveSlot = { id: x.id, field: "p1" }; return; }
+      if (!x.p2) { stage1ActiveSlot = { id: x.id, field: "p2" }; return; }
+    }
+  }
+  stage1ActiveSlot = null;
+}
+
+function evaluateTriangle(idx) {
+  const sel = document.getElementById(`triSelect-${idx}`);
+  const item = STAGE1_TRIANGLES[idx];
+  if (sel.value === item.ans) {
+    sel.classList.add("correct");
+    awardPoints(10, "s1_tri_" + idx, 0);
+    setFeedback(0, `درسته! کلمه‌ی «${item.ans}» ترکیب «${item.syl}» دارد.`, "ok");
+  } else if (sel.value !== "") {
+    sel.classList.remove("correct");
+    playEffect(false);
+    setFeedback(0, `کلمه‌ی «${sel.value}» با «${item.syl}» هماهنگ نیست.`, "err");
+  }
+  checkStage1Done();
+}
+
+function checkStage1Done() {
+  const exprDone = STAGE1_EXPRESSIONS.every(x => x.mode === "join" ? !!x.val : (!!x.p1 && !!x.p2));
+  const triDone = STAGE1_TRIANGLES.every((t, i) => document.getElementById(`triSelect-${i}`).value === t.ans);
+  if (exprDone && triDone) {
+    setFeedback(0, "🎉 تبریک! تمام تمرین‌های بخش اول کامل شد؛ در حال رفتن به بخش دوم...", "ok");
+    markCompleted(0);
+  }
+}
+
+function hintStage1() {
+  if (stage1ActiveSlot) {
+    const item = STAGE1_EXPRESSIONS.find(x => x.id === stage1ActiveSlot.id);
+    const ans = item.mode === "join" ? item.ans : (stage1ActiveSlot.field === "p1" ? item.ans1 : item.ans2);
+    applyStage1Choice(ans);
+    return;
+  }
+  STAGE1_TRIANGLES.forEach((tr, idx) => {
+    const sel = document.getElementById(`triSelect-${idx}`);
+    if (sel.value !== tr.ans) {
+      sel.value = tr.ans;
+      evaluateTriangle(idx);
+    }
+  });
+}
+
+// ------------------ مرحله ۲ ------------------
+const STAGE2_SHAPES = [
+  { shape: "circle", color: "#f97316", ans: "مادَرَم", val: null },
+  { shape: "triangle", color: "#eab308", ans: "اَبرو", val: null },
+  { shape: "square", color: "#ef4444", ans: "بَرادَر", val: null },
+  { shape: "square", color: "#ef4444", ans: "بَرادَر", val: null },
+  { shape: "hex", color: "#0284c7", ans: "دارَم", val: null },
+  { shape: "triangle", color: "#eab308", ans: "اَبرو", val: null },
+  { shape: "hex", color: "#0284c7", ans: "دارَم", val: null },
+  { shape: "triangle", color: "#eab308", ans: "اَبرو", val: null },
+  { shape: "square", color: "#ef4444", ans: "بَرادَر", val: null },
+  { shape: "hex", color: "#0284c7", ans: "دارَم", val: null },
+  { shape: "square", color: "#ef4444", ans: "بَرادَر", val: null }
+];
+
+const STAGE2_MAGIC = [
+  { text: "آرام", fixed: true },
+  { text: "اَبر", fixed: true },
+  { text: "سَرما", ans: "سَرما", val: null },
+  { text: "دَرس", fixed: true },
+
+  { text: "سَرما", fixed: true },
+  { text: "دَرس", ans: "دَرس", val: null },
+  { text: "آرام", fixed: true },
+  { text: "اَبر", ans: "اَبر", val: null },
+
+  { text: "دَرس", ans: "دَرس", val: null },
+  { text: "سَرما", fixed: true },
+  { text: "اَبر", ans: "اَبر", val: null },
+  { text: "آرام", fixed: true },
+
+  { text: "اَبر", ans: "اَبر", val: null },
+  { text: "آرام", ans: "آرام", val: null },
+  { text: "دَرس", fixed: true },
+  { text: "سَرما", fixed: true }
+];
+let stage2MagicCursor = STAGE2_MAGIC.findIndex(c => !c.fixed && !c.val);
+
+function getMagicCellValue(idx) {
+  const cell = STAGE2_MAGIC[idx];
+  return cell.fixed ? cell.text : cell.val;
+}
+
+function hasWordConflictInRowOrCol(idx, word) {
+  const row = Math.floor(idx / 4);
+  const col = idx % 4;
+  for (let i = 0; i < 16; i++) {
+    if (i === idx) continue;
+    const r = Math.floor(i / 4);
+    const c = i % 4;
+    if ((r === row || c === col) && getMagicCellValue(i) === word) {
+      return r === row ? "سطر" : "ستون";
+    }
+  }
+  return null;
+}
+
+function renderStage2() {
+  const grid = document.getElementById("shapesGrid");
+  grid.innerHTML = STAGE2_SHAPES.map((s, idx) => {
+    let svgShape = "";
+    if (s.shape === "square") {
+      svgShape = `<div style="width:40px;height:40px;border:4px solid ${s.color};border-radius:6px;margin:0 auto;"></div>`;
+    } else if (s.shape === "circle") {
+      svgShape = `<div style="width:40px;height:40px;border:4px solid ${s.color};border-radius:50%;margin:0 auto;"></div>`;
+    } else if (s.shape === "hex") {
+      svgShape = `<div style="width:40px;height:40px;border:4px solid ${s.color};border-radius:10px;transform:rotate(25deg);margin:0 auto;"></div>`;
+    } else {
+      svgShape = `<div style="width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-bottom:38px solid ${s.color};margin:0 auto;"></div>`;
+    }
+    return `
+      <div class="shape-card ${s.val ? 'filled' : ''}" onclick="fillShapeCard(${idx})">
+        ${svgShape}
+        <div class="shape-result">${s.val || "کلیک کن"}</div>
+      </div>
+    `;
+  }).join("");
+
+  const magicBoard = document.getElementById("magicBoard");
+  magicBoard.innerHTML = STAGE2_MAGIC.map((cell, idx) => {
+    if (cell.fixed) {
+      return `<div class="magic-cell fixed">${cell.text}</div>`;
+    }
+    const isSel = stage2MagicCursor === idx;
+    return `<div class="magic-cell blank ${isSel ? 'selected' : ''} ${cell.val ? 'solved' : ''}" onclick="selectMagicSlot(${idx})">${cell.val || "؟"}</div>`;
+  }).join("");
+
+  const magicBank = document.getElementById("magicBank");
+  magicBank.innerHTML = ["آرام", "اَبر", "سَرما", "دَرس"].map(w =>
+    `<button class="choice-btn" onclick="applyMagicWord('${w}')">${w}</button>`
+  ).join("");
+}
+
+function fillShapeCard(idx) {
+  const s = STAGE2_SHAPES[idx];
+  if (!s.val) {
+    s.val = s.ans;
+    awardPoints(5, "s2_shape_" + idx, 1);
+    setFeedback(1, `آفرین! کلمه‌ی «${s.ans}» در شکل قرار گرفت.`, "ok");
+    renderStage2();
+    checkStage2Done();
+  }
+}
+
+function verifyCounts() {
+  const fields = [
+    { id: "q-baradar", label: "بَرادَر", expected: 4 },
+    { id: "q-madaram", label: "مادَرَم", expected: 1 },
+    { id: "q-daram", label: "دارَم", expected: 3 },
+    { id: "q-abru", label: "اَبرو", expected: 3 }
+  ];
+
+  const wrongItems = [];
+  for (const f of fields) {
+    const raw = document.getElementById(f.id).value.trim();
+    if (raw !== "") {
+      const val = Number(raw);
+      if (val !== f.expected) {
+        wrongItems.push(`تعداد «${f.label}» اشتباه است`);
+      }
+    }
+  }
+
+  if (wrongItems.length > 0) {
+    playEffect(false);
+    setFeedback(1, `❌ اشتباه است! ${wrongItems.join(" و ")}؛ دوباره کلمه‌های هم‌شکل را بشمار.`, "err");
+    return;
+  }
+
+  const allFilled = fields.every(f => document.getElementById(f.id).value.trim() !== "");
+  if (allFilled) {
+    awardPoints(15, "s2_counts", 1);
+    setFeedback(1, "عالیه! شمارش کلمات (بَرادَر: ۴، مادَرَم: ۱، دارَم: ۳، اَبرو: ۳) کاملاً درست است.", "ok");
+  }
+  checkStage2Done();
+}
+
+function selectMagicSlot(idx) {
+  stage2MagicCursor = idx;
+  renderStage2();
+}
+
+function applyMagicWord(word) {
+  if (stage2MagicCursor === null || stage2MagicCursor === -1) return;
+  const cell = STAGE2_MAGIC[stage2MagicCursor];
+  if (!cell || cell.fixed) return;
+
+  const conflictAxis = hasWordConflictInRowOrCol(stage2MagicCursor, word);
+  if (conflictAxis) {
+    playEffect(false);
+    setFeedback(1, `در این ${conflictAxis} کلمه‌ی «${word}» قبلاً آمده است؛ در هر ردیف و ستون هر کلمه فقط یک بار می‌آید!`, "err");
+    return;
+  }
+
+  if (word === cell.ans) {
+    cell.val = word;
+    awardPoints(10, "s2_magic_" + stage2MagicCursor, 1);
+    setFeedback(1, `درسته! کلمه‌ی «${word}» بدون تکرار در ردیف و ستون ثبت شد.`, "ok");
+    const nextIdx = STAGE2_MAGIC.findIndex((c, i) => !c.fixed && !c.val && i > stage2MagicCursor);
+    stage2MagicCursor = nextIdx !== -1 ? nextIdx : STAGE2_MAGIC.findIndex(c => !c.fixed && !c.val);
+    if (stage2MagicCursor === -1) stage2MagicCursor = null;
+    renderStage2();
+    checkStage2Done();
+  } else {
+    playEffect(false);
+    setFeedback(1, `کلمه‌ی «${word}» برای این خانه مناسب نیست؛ به ردیف و ستون دقت کن.`, "err");
+  }
+}
+
+function checkStage2Done() {
+  const shapesDone = STAGE2_SHAPES.every(s => !!s.val);
+  const magicDone = STAGE2_MAGIC.every(c => c.fixed || !!c.val);
+  const countsDone =
+    Number(document.getElementById("q-baradar").value) === 4 &&
+    Number(document.getElementById("q-madaram").value) === 1 &&
+    Number(document.getElementById("q-daram").value) === 3 &&
+    Number(document.getElementById("q-abru").value) === 3;
+
+  if (shapesDone && magicDone && countsDone) {
+    setFeedback(1, "🎉 آفرین! بخش دوم کامل شد؛ در حال رفتن به بخش سوم...", "ok");
+    markCompleted(1);
+  }
+}
+
+function hintStage2() {
+  const missingShape = STAGE2_SHAPES.findIndex(s => !s.val);
+  if (missingShape !== -1) { fillShapeCard(missingShape); return; }
+  document.getElementById("q-baradar").value = 4;
+  document.getElementById("q-madaram").value = 1;
+  document.getElementById("q-daram").value = 3;
+  document.getElementById("q-abru").value = 3;
+  verifyCounts();
+  const missingMagic = STAGE2_MAGIC.findIndex(c => !c.fixed && !c.val);
+  if (missingMagic !== -1) {
+    stage2MagicCursor = missingMagic;
+    applyMagicWord(STAGE2_MAGIC[missingMagic].ans);
+  }
+}
+
+// ------------------ مرحله ۳ ------------------
+const STAGE3_TREES = [
+  {
+    root: "دا",
+    branches: [
+      { id: "tr1", tail: "رو", ans: "دارو", val: null },
+      { id: "tr2", tail: "رَ", ans: "دارَ", val: null },
+      { id: "tr3", tail: "را", ans: "دارا", val: null },
+      { id: "tr4", tail: "رَم", ans: "دارَم", val: null }
+    ]
+  },
+  {
+    root: "آ",
+    branches: [
+      { id: "tr5", tail: "مَد", ans: "آمَد", val: null },
+      { id: "tr6", tail: "دَم", ans: "آدَم", val: null },
+      { id: "tr7", tail: "رام", ans: "آرام", val: null },
+      { id: "tr8", tail: "راد", ans: "آراد", val: null }
+    ]
+  }
+];
+let stage3ActiveBranch = "tr1";
+
+const STAGE3_SENTENCES = [
+  { id: "fl1", start: "او دَر سَبَد بادام با توت", end: ".", ans: "دارَد", val: null },
+  { id: "fl2", start: "بَرادَرَم", end: "دارَد.", ans: "تَرس", val: null },
+  { id: "fl3", start: "مار تَرس", end: ".", ans: "دارَد", val: null }
+];
+let stage3ActiveFill = "fl1";
+
+function renderStage3() {
+  const treesGrid = document.getElementById("treesGrid");
+  treesGrid.innerHTML = STAGE3_TREES.map(tree => `
+    <div class="tree-card">
+      <div class="tree-root">${tree.root}</div>
+      ${tree.branches.map(br => `
+        <div class="branch-item">
+          <span class="branch-tail">← ${br.tail}</span>
+          <span class="branch-slot ${stage3ActiveBranch === br.id ? 'selected' : ''} ${br.val ? 'solved' : ''}" onclick="selectStage3Branch('${br.id}')">${br.val || "؟"}</span>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+
+  const treeBank = document.getElementById("treeBank");
+  const treeWords = ["دارو", "دارَ", "دارا", "دارَم", "آمَد", "آدَم", "آرام", "آراد"];
+  treeBank.innerHTML = treeWords.map(w => `<button class="choice-btn" onclick="applyTreeWord('${w}')">${w}</button>`).join("");
+
+  const fillList = document.getElementById("fillSentences");
+  fillList.innerHTML = STAGE3_SENTENCES.map(s => `
+    <div class="fill-card">
+      <span>${s.start}</span>
+      <span class="fill-blank ${stage3ActiveFill === s.id ? 'selected' : ''} ${s.val ? 'solved' : ''}" onclick="selectStage3Fill('${s.id}')">${s.val || "........"}</span>
+      <span>${s.end}</span>
+    </div>
+  `).join("");
+
+  const fillBank = document.getElementById("fillBank");
+  fillBank.innerHTML = ["دارَد", "تَرس", "آمَد"].map(w => `<button class="choice-btn" onclick="applyFillWord('${w}')">${w}</button>`).join("");
+}
+
+function selectStage3Branch(id) {
+  stage3ActiveBranch = id;
+  renderStage3();
+}
+
+function applyTreeWord(word) {
+  if (!stage3ActiveBranch) return;
+  for (const tree of STAGE3_TREES) {
+    const br = tree.branches.find(x => x.id === stage3ActiveBranch);
+    if (br) {
+      if (word === br.ans) {
+        br.val = word;
+        awardPoints(10, "s3_tree_" + br.id, 2);
+        setFeedback(2, `آفرین! کلمه‌ی «${word}» درست ساخته شد.`, "ok");
+        const nextBr = STAGE3_TREES.flatMap(t => t.branches).find(x => !x.val);
+        stage3ActiveBranch = nextBr ? nextBr.id : null;
+      } else {
+        playEffect(false);
+        setFeedback(2, `این کلمه به این شاخه نمی‌خورد؛ دوباره تلاش کن!`, "err");
+      }
+      break;
+    }
+  }
+  renderStage3();
+  checkStage3Done();
+}
+
+function selectStage3Fill(id) {
+  stage3ActiveFill = id;
+  renderStage3();
+}
+
+function applyFillWord(word) {
+  if (!stage3ActiveFill) return;
+  const s = STAGE3_SENTENCES.find(x => x.id === stage3ActiveFill);
+  if (!s) return;
+  if (word === s.ans) {
+    s.val = word;
+    awardPoints(10, "s3_fill_" + s.id, 2);
+    setFeedback(2, `عالیه! جای خالی جمله درست کامل شد.`, "ok");
+    const nextFill = STAGE3_SENTENCES.find(x => !x.val);
+    stage3ActiveFill = nextFill ? nextFill.id : null;
+  } else {
+    playEffect(false);
+    setFeedback(2, `به معنی جمله دقت کن و گزینه‌ی بهتری انتخاب کن.`, "err");
+  }
+  renderStage3();
+  checkStage3Done();
+}
+
+function checkStage3Done() {
+  const treesOk = STAGE3_TREES.flatMap(t => t.branches).every(b => !!b.val);
+  const fillsOk = STAGE3_SENTENCES.every(f => !!f.val);
+  if (treesOk && fillsOk) {
+    setFeedback(2, "🎉 تبریک! بخش سوم کامل شد؛ در حال رفتن به بخش چهارم...", "ok");
+    markCompleted(2);
+  }
+}
+
+function hintStage3() {
+  for (const tree of STAGE3_TREES) {
+    for (const br of tree.branches) {
+      if (!br.val) { stage3ActiveBranch = br.id; applyTreeWord(br.ans); return; }
+    }
+  }
+  for (const s of STAGE3_SENTENCES) {
+    if (!s.val) { stage3ActiveFill = s.id; applyFillWord(s.ans); return; }
+  }
+}
+
+// ------------------ مرحله ۴ ------------------
+const STAGE4_SENTENCES = [
+  { text: "باد آمَد.", isMeaningful: true, checked: false, rejected: false },
+  { text: "سام تاب بود.", isMeaningful: false, checked: false, rejected: false },
+  { text: "بَرادَرَم با ما دَست داد.", isMeaningful: true, checked: false, rejected: false },
+  { text: "سوسمار دَر آب بود.", isMeaningful: true, checked: false, rejected: false },
+  { text: "بَرادَر با ما دَست بود.", isMeaningful: false, checked: false, rejected: false },
+  { text: "او دَر سَبَد بادام دارَد.", isMeaningful: true, checked: false, rejected: false },
+  { text: "روستا دَست بَست.", isMeaningful: false, checked: false, rejected: false },
+  { text: "مادَر با دَست تاب را بَست.", isMeaningful: true, checked: false, rejected: false },
+  { text: "شُما اَبرو دارَد.", isMeaningful: false, checked: false, rejected: false }
+];
+
+function renderStage4() {
+  const list = document.getElementById("meaningList");
+  list.innerHTML = STAGE4_SENTENCES.map((item, idx) => `
+    <div class="meaning-item ${item.checked ? 'valid-picked' : ''} ${item.rejected ? 'wrong-picked' : ''}" onclick="clickMeaningRow(${idx})">
+      <span class="circle-dot">${item.checked ? "✓" : ""}</span>
+      <span class="meaning-label">${item.text}</span>
+    </div>
+  `).join("");
+}
+
+function clickMeaningRow(idx) {
+  const item = STAGE4_SENTENCES[idx];
+  if (item.isMeaningful) {
+    item.checked = true;
+    item.rejected = false;
+    awardPoints(10, "s4_" + idx, 3);
+    setFeedback(3, `آفرین! جمله‌ی «${item.text}» معنی درستی دارد.`, "ok");
+  } else {
+    item.rejected = true;
+    playEffect(false);
+    setFeedback(3, `جمله‌ی «${item.text}» معنی درستی ندارد؛ فقط جمله‌های بامعنی را انتخاب کن.`, "err");
+  }
+  renderStage4();
+  if (STAGE4_SENTENCES.filter(x => x.isMeaningful).every(x => x.checked)) {
+    setFeedback(3, "🎉 عالی! تمام جمله‌های معنی‌دار را پیدا کردی؛ در حال رفتن به بخش پنجم...", "ok");
+    markCompleted(3);
+  }
+}
+
+function hintStage4() {
+  STAGE4_SENTENCES.forEach((item, idx) => {
+    if (item.isMeaningful && !item.checked) clickMeaningRow(idx);
+  });
+}
+
+// ------------------ مرحله ۵ ------------------
+function hasExactPieces(selectedTiles, requiredPieces) {
+  if (selectedTiles.length !== requiredPieces.length) return false;
+  const a = [...selectedTiles].sort();
+  const b = [...requiredPieces].sort();
+  return a.every((val, i) => val === b[i]);
+}
+
+const STAGE5_HUNTS = [
+  {
+    target: "روستا",
+    tiles: ["دَ", "رو", "با", "سـ", "دا", "تا"],
+    steps: ["رو", "سـ", "تا"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["رو", "سـ", "تا"])
+  },
+  {
+    target: "رودبار",
+    tiles: ["ر", "د", "و", "ما", "سو", "با", "م", "ر"],
+    steps: ["ر", "و", "د", "با", "ر"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["ر", "و", "د", "با", "ر"])
+  },
+  {
+    target: "تَرس",
+    tiles: ["تـَ", "دا", "ر", "سـ", "سو", "س", "د"],
+    steps: ["تـَ", "ر", "س"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["تـَ", "ر", "س"])
+  },
+  {
+    target: "مادَرَم",
+    tiles: ["تا", "بـ", "ما", "مو", "دا", "دَ", "رَ", "م"],
+    steps: ["ما", "دَ", "رَ", "م"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["ما", "دَ", "رَ", "م"])
+  },
+  {
+    target: "دَستَم",
+    tiles: ["دا", "دَ", "سـ", "دو", "با", "تـَ", "م"],
+    steps: ["دَ", "سـ", "تـَ", "م"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["دَ", "سـ", "تـَ", "م"])
+  },
+  {
+    target: "دارَم",
+    tiles: ["مـَ", "دا", "دَ", "رَ", "با", "م", "مـ"],
+    steps: ["دا", "رَ", "م"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["دا", "رَ", "م"])
+  },
+  {
+    target: "مَرد",
+    tiles: ["دَ", "با", "مـَ", "بـ", "ر", "با", "د"],
+    steps: ["مـَ", "ر", "د"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["مـَ", "ر", "د"])
+  },
+  {
+    target: "اَبرو",
+    tiles: ["سا", "اَ", "اُ", "بـ", "بـ", "دا", "رو"],
+    steps: ["اَ", "بـ", "رو"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["اَ", "بـ", "رو"])
+  },
+  {
+    target: "دَرس",
+    tiles: ["سـ", "دَ", "سو", "ر", "تو", "س", "تا"],
+    steps: ["دَ", "ر", "س"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["دَ", "ر", "س"])
+  },
+  {
+    target: "سَرما",
+    tiles: ["دَ", "ر", "سـ", "رَ", "تو", "ما", "با"],
+    steps: ["سـ", "ر", "ما"],
+    picked: [],
+    checkFn: (selectedTiles) => hasExactPieces(selectedTiles, ["سـ", "ر", "ما"])
+  }
+];
+
+function getSelectedTiles(row) {
+  return row.picked.map(i => row.tiles[i]);
+}
+
+function isHuntMatch(row) {
+  return row.checkFn(getSelectedTiles(row));
+}
+
+function displayHuntBuiltText(row) {
+  const selected = getSelectedTiles(row);
+  if (selected.length === 0) return "...";
+  if (isHuntMatch(row)) {
+    return "✅ " + row.target;
+  }
+  return selected.join(" • ");
+}
+
+function renderStage5() {
+  const list = document.getElementById("huntList");
+  list.innerHTML = STAGE5_HUNTS.map((row, rIdx) => {
+    const builtText = displayHuntBuiltText(row);
+    return `
+      <div class="hunt-item">
+        <div class="tiles-row">
+          ${row.tiles.map((t, tIdx) => {
+            const isSel = row.picked.includes(tIdx);
+            return `<button class="piece-btn ${isSel ? 'picked' : ''}" onclick="toggleHuntTile(${rIdx},${tIdx})">${t}</button>`;
+          }).join("")}
+          <button class="btn-undo" onclick="undoHuntTile(${rIdx})">بازگشت یکی</button>
+          <button class="btn-clear" onclick="resetHuntRow(${rIdx})">پاک کردن سطر</button>
+        </div>
+        <div class="goal-box">
+          <div style="font-size:0.78rem;color:#64748b;">کلمه‌ی هدف:</div>
+          <div class="goal-word">${row.target}</div>
+          <div class="built-word">${builtText}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleHuntTile(rIdx, tIdx) {
+  const row = STAGE5_HUNTS[rIdx];
+  if (row.picked.includes(tIdx)) {
+    row.picked = row.picked.filter(x => x !== tIdx);
+  } else {
+    row.picked.push(tIdx);
+  }
+
+  const selected = getSelectedTiles(row);
+  if (isHuntMatch(row)) {
+    awardPoints(10, "s5_" + rIdx, 4);
+    setFeedback(4, `آفرین! کلمه‌ی «${row.target}» درست پیدا و ساخته شد.`, "ok");
+  } else if (selected.length >= row.steps.length) {
+    playEffect(false);
+    setFeedback(4, `انتخاب‌های «${selected.join(" - ")}» برای «${row.target}» درست نیست؛ به شکل و حرکت حروف دقت کن و «پاک کردن سطر» را بزن.`, "err");
+  }
+
+  renderStage5();
+  if (STAGE5_HUNTS.every(r => isHuntMatch(r))) {
+    setFeedback(4, "🏆 فوق‌العاده! مرحله ۵ کامل شد؛ کارنامه قهرمان در حال نمایش است...", "ok");
+    markCompleted(4);
+  }
+}
+
+function undoHuntTile(rIdx) {
+  const row = STAGE5_HUNTS[rIdx];
+  if (row.picked.length > 0) {
+    row.picked.pop();
+    renderStage5();
+  }
+}
+
+function resetHuntRow(rIdx) {
+  STAGE5_HUNTS[rIdx].picked = [];
+  renderStage5();
+}
+
+function hintStage5() {
+  for (let rIdx = 0; rIdx < STAGE5_HUNTS.length; rIdx++) {
+    const row = STAGE5_HUNTS[rIdx];
+    if (!isHuntMatch(row)) {
+      row.picked = [];
+      for (const neededPiece of row.steps) {
+        const idx = row.tiles.findIndex((t, i) => t === neededPiece && !row.picked.includes(i));
+        if (idx !== -1) row.picked.push(idx);
+      }
+      awardPoints(10, "s5_" + rIdx, 4);
+      setFeedback(4, `راهنمایی کلمه‌ی «${row.target}» انجام شد!`, "ok");
+      renderStage5();
+      if (STAGE5_HUNTS.every(r => isHuntMatch(r))) {
+        markCompleted(4);
+      }
+      return;
+    }
+  }
+}
+
+function openCertificate() {
+  const nameVal = document.getElementById("studentNameInput").value.trim() || "قهرمان کلاس اول";
+  document.getElementById("certSummaryText").textContent =
+    `${nameVal} عزیز — امتیاز شما: ${toFa(totalScore)} ستاره`;
+  document.getElementById("certModal").classList.add("open");
+}
+
+function closeCertificate() {
+  document.getElementById("certModal").classList.remove("open");
+}
+
+renderStage1();
+renderStage2();
+renderStage3();
+renderStage4();
+renderStage5();
+</script>
+</body>
+</html>
